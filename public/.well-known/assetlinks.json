@@ -1,0 +1,15 @@
+[
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "com.tejuice.wanderwith",
+            "sha256_cert_fingerprints": [
+                "03:B9:11:67:90:AA:31:5E:3A:A9:8F:FA:B1:19:52:64:3A:BC:36:F6:04:64:E8:49:D2:2C:40:1E:C5:D2:C6:F3",
+                "59:ED:5B:88:82:40:31:EA:E0:22:90:85:FE:3F:CE:B7:5E:76:F7:DA:6B:5E:FD:92:AD:36:48:72:82:B0:E2:70"
+            ]
+        }
+    }
+]

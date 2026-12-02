@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  /* === Core Apple Palette === */
+  --color-brand-primary: #0F172A;
+  --color-brand-bg: #FFFFFF;
+  --color-brand-bg-alt: #F8FAFC;
+  --color-brand-text: #0F172A;
+  --color-brand-text-secondary: #64748B;
+  --color-brand-text-tertiary: #94A3B8;
+
+  /* === Accent Colors — neutralized to a monochrome scale === */
+  --color-brand-accent: #1E293B;
+  --color-brand-teal: #475569;
+  --color-brand-purple: #475569;
+  --color-brand-green: #475569;
+  --color-brand-amber: #475569;
+  --color-brand-orange: #475569;
+  --color-brand-rose: #475569;
+  --color-brand-blue: #475569;
+
+  /* === Surface & Material Colors === */
+  --color-brand-card: #FFFFFF;
+  --color-brand-dark: #0F172A;
+  --color-brand-dark-secondary: #1E293B;
+  --color-brand-dark-text: #F8FAFC;
+  --color-brand-border: #E2E8F0;
+  --color-brand-dark-border: #334155;
+
+  /* === Typography (velork-inspired: DM Sans body, Bricolage Grotesque display) === */
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-playfair), -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+}
+
+:root {
+  --background: var(--color-brand-bg);
+  --foreground: var(--color-brand-text);
+}
+
+body {
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* === Display Typography (velork-inspired grotesque, tight tracking) === */
+.apple-display {
+  font-size: clamp(2.5rem, 5vw + 1rem, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.apple-headline {
+  font-size: clamp(1.75rem, 3vw + 0.5rem, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.apple-subheadline {
+  font-size: clamp(1.125rem, 1.5vw + 0.25rem, 1.35rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.apple-caption {
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* === Apple Translucent Materials (Glassmorphism) === */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.06), 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+}
+
+.glass-panel-dark {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.4);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.06);
+}
+
+.glass-pill-active {
+  background: rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  color: #0F172A;
+}
+
+.light-edge-top {
+  border-top: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* === Apple Interactive Micro-Animations === */
+.apple-button {
+  transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.15s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+.apple-button:active {
+  transform: scale(0.97);
+}
+
+.apple-card-hover {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
+  will-change: transform, box-shadow;
+}
+
+.apple-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.1);
+}
+
+/* Scroll settings */
+html {
+  scroll-padding-top: 5rem;
+}
+
+/* Selection color */
+::selection {
+  background-color: #0F172A;
+  color: #FFFFFF;
+}
+
+/* Infinite scroll animations */
+@keyframes scroll-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes scroll-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 45s linear infinite;
+  width: max-content;
+}
+
+.animate-scroll-right {
+  animation: scroll-right 45s linear infinite;
+  width: max-content;
+}
+
+.animate-scroll-left:hover,
+.animate-scroll-right:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbar */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accessibility: Reduced Transparency */
+@media (prefers-reduced-transparency: reduce) {
+  .glass-panel,
+  .glass-pill,
+  .glass-panel-dark {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #FFFFFF !important;
+    border-color: #CBD5E1 !important;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility safe-area-pb {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+}
